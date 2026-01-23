@@ -8,14 +8,26 @@ package quizextraterrestri;
  *
  * @author samue
  */
+import java.nio.file.*;
+import java.util.*;
+import javax.swing.JOptionPane;
+
+    
 public class FRM_Domande extends javax.swing.JFrame {
+    private List<String> righeFile;
+    private String[] risposteUtente;
+    private int indiceDomanda = 0;
+    private int punteggio = 0;
 
     /**
      * Creates new form Domandr
      */
     public FRM_Domande() {
-        initComponents();
-    }
+    initComponents();   // crea la GUI
+    caricaFile();       // legge sport.txt
+    mostraDomanda();    // mostra prima domanda
+}
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -32,9 +44,35 @@ public class FRM_Domande extends javax.swing.JFrame {
         jBTN_4 = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTXT_domanda = new javax.swing.JTextArea();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        jTXT_Punteggio = new javax.swing.JTextArea();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setResizable(false);
+
+        jBTN_2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jBTN_2ActionPerformed(evt);
+            }
+        });
+
+        jBTN_3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jBTN_3ActionPerformed(evt);
+            }
+        });
+
+        jBTN_1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jBTN_1ActionPerformed(evt);
+            }
+        });
+
+        jBTN_4.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jBTN_4ActionPerformed(evt);
+            }
+        });
 
         jTXT_domanda.setColumns(20);
         jTXT_domanda.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
@@ -42,6 +80,10 @@ public class FRM_Domande extends javax.swing.JFrame {
         jTXT_domanda.setRows(5);
         jTXT_domanda.setText("Quanto tempo devi aspettare per ottenere la patente B dopo aver superato l'esame teorico");
         jScrollPane1.setViewportView(jTXT_domanda);
+
+        jTXT_Punteggio.setColumns(20);
+        jTXT_Punteggio.setRows(5);
+        jScrollPane2.setViewportView(jTXT_Punteggio);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -62,11 +104,17 @@ public class FRM_Domande extends javax.swing.JFrame {
                             .addComponent(jBTN_2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 350, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jBTN_4, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 350, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addGap(15, 15, 15))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(44, 44, 44))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(266, Short.MAX_VALUE)
+                .addGap(49, 49, 49)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 163, Short.MAX_VALUE)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(75, 75, 75)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -81,6 +129,34 @@ public class FRM_Domande extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jBTN_1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBTN_1ActionPerformed
+        // TODO add your handling code here:
+        
+    gestisciRisposta(jBTN_1.getText());
+    prossimaDomanda();
+    }//GEN-LAST:event_jBTN_1ActionPerformed
+
+    private void jBTN_2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBTN_2ActionPerformed
+        // TODO add your handling code here:
+        
+    gestisciRisposta(jBTN_2.getText());
+    prossimaDomanda();
+    }//GEN-LAST:event_jBTN_2ActionPerformed
+
+    private void jBTN_3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBTN_3ActionPerformed
+        // TODO add your handling code here:
+        
+    gestisciRisposta(jBTN_3.getText());
+    prossimaDomanda();
+    }//GEN-LAST:event_jBTN_3ActionPerformed
+
+    private void jBTN_4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBTN_4ActionPerformed
+        // TODO add your handling code here:
+        
+    gestisciRisposta(jBTN_4.getText());
+    prossimaDomanda();
+    }//GEN-LAST:event_jBTN_4ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -116,7 +192,7 @@ public class FRM_Domande extends javax.swing.JFrame {
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
                 new FRM_Domande().setVisible(true);
-            }
+                            }
         });
     }
 
@@ -126,6 +202,64 @@ public class FRM_Domande extends javax.swing.JFrame {
     private javax.swing.JButton jBTN_3;
     private javax.swing.JButton jBTN_4;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JTextArea jTXT_Punteggio;
     private javax.swing.JTextArea jTXT_domanda;
     // End of variables declaration//GEN-END:variables
+private void caricaFile() {
+    try {
+        righeFile = Files.readAllLines(Path.of("src\\quizextraterrestri\\sport.txt"));
+
+        risposteUtente = new String[righeFile.size() / 5];
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(this,
+            "File sport.txt non trovato",
+            "Errore",
+            JOptionPane.ERROR_MESSAGE);
+        System.exit(0);
+    }
+}
+private void mostraDomanda() {
+    if(indiceDomanda>=10){
+        fineQuiz();
+    }else{
+    int base = indiceDomanda * 5; // posizione domanda nel file
+
+
+    jTXT_domanda.setText(righeFile.get(base)); 
+    jTXT_Punteggio.setText(""+punteggio);// domanda
+    jBTN_1.setText(righeFile.get(base + 1));           // risposta 1
+    jBTN_2.setText(righeFile.get(base + 2));           // risposta 2
+    jBTN_3.setText(righeFile.get(base + 3));           // risposta 3
+    jBTN_4.setText(righeFile.get(base + 4));           // risposta 4
+}
+}
+
+private void gestisciRisposta(String rispostaScelta) {
+
+    int base = indiceDomanda * 5;
+    String rispostaCorretta = righeFile.get(base + 1);
+
+    risposteUtente[indiceDomanda] = rispostaScelta;
+    indiceDomanda +=1;
+    if (rispostaScelta.equals(rispostaCorretta)) {
+        punteggio++;
+    }
+
+    
+    mostraDomanda();
+}
+private void fineQuiz() {
+    jTXT_domanda.setText("Quiz terminato!\nPunteggio: "
+            + punteggio + " / " + risposteUtente.length);
+
+    jBTN_1.setEnabled(false);
+    jBTN_2.setEnabled(false);
+    jBTN_3.setEnabled(false);
+    jBTN_4.setEnabled(false);
+}
+private void prossimaDomanda() {
+    mostraDomanda();
+}
+
 }
