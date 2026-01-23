@@ -15,6 +15,7 @@ public class QuizExtraterrestri {
      */
     public static void main(String[] args) {
         // TODO code application logic here
+         new FRM_Domande().setVisible(true);
     }
     
 }
