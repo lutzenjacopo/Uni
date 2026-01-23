@@ -8,12 +8,12 @@ package quizextraterrestri;
  *
  * @author samue
  */
-public class Domande extends javax.swing.JFrame {
+public class FRM_SceltaArgomento extends javax.swing.JFrame {
 
     /**
-     * Creates new form Domandr
+     * Creates new form SceltaArgomento
      */
-    public Domande() {
+    public FRM_SceltaArgomento() {
         initComponents();
     }
 
@@ -59,13 +59,13 @@ public class Domande extends javax.swing.JFrame {
                 }
             }
         } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(Domande.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(FRM_SceltaArgomento.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(Domande.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(FRM_SceltaArgomento.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(Domande.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(FRM_SceltaArgomento.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(Domande.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(FRM_SceltaArgomento.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
         //</editor-fold>
         //</editor-fold>
@@ -73,7 +73,7 @@ public class Domande extends javax.swing.JFrame {
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
-                new Domande().setVisible(true);
+                new FRM_SceltaArgomento().setVisible(true);
             }
         });
     }
